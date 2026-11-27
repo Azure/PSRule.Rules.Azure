@@ -95,6 +95,79 @@ BeforeAll {
     #endregion Mocks
 }
 
+#region Export-AzRuleData
+
+Describe 'FindAzureContext' -Tag 'Cmdlet', 'Export-AzRuleData' {
+    It 'Writes an error when there is no Azure context' {
+        Mock -CommandName 'GetAzureContext' -ModuleName 'PSRule.Rules.Azure' -MockWith { }
+
+        $outcome = InModuleScope -ModuleName 'PSRule.Rules.Azure' {
+            $found = @(FindAzureContext -ErrorAction SilentlyContinue -ErrorVariable contextErrors);
+            [PSCustomObject]@{ Found = $found; Errors = @($contextErrors) };
+        }
+        $outcome.Found.Length | Should -Be 0;
+        $outcome.Errors.Length | Should -Be 1;
+        "$($outcome.Errors[0])" | Should -BeLike '*Connect-AzAccount*';
+    }
+
+    It 'Skips a context that cannot be read and keeps the others' {
+        Mock -CommandName 'GetAzureContext' -ModuleName 'PSRule.Rules.Azure' -MockWith {
+            [PSCustomObject]@{
+                Subscription = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000001'; Name = 'Test subscription 1' }
+                Tenant       = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000001' }
+            }
+            # A context without a Subscription property, which StrictMode rejects on access.
+            [PSCustomObject]@{
+                Tenant = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000002' }
+            }
+        }
+
+        $result = @(InModuleScope -ModuleName 'PSRule.Rules.Azure' {
+            FindAzureContext -Subscription 'Test subscription 1' -WarningAction SilentlyContinue
+        });
+        $result.Length | Should -Be 1;
+        $result[0].Subscription.Id | Should -Be '00000000-0000-0000-0000-000000000001';
+    }
+
+    It 'Skips a context without <Missing> when every subscription is requested' -TestCases @(
+        @{ Missing = 'Subscription'; Context = [PSCustomObject]@{ Tenant = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000002' } } }
+        @{ Missing = 'Tenant'; Context = [PSCustomObject]@{ Subscription = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000002'; Name = 'Test subscription 2' } } }
+        @{ Missing = 'a subscription id'; Context = [PSCustomObject]@{ Subscription = [PSCustomObject]@{ Id = $Null; Name = 'Empty' }; Tenant = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000002' } } }
+    ) {
+        param($Missing, $Context)
+        $script:badContext = $Context;
+        Mock -CommandName 'GetAzureContext' -ModuleName 'PSRule.Rules.Azure' -MockWith {
+            [PSCustomObject]@{
+                Subscription = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000001'; Name = 'Test subscription 1' }
+                Tenant       = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000001' }
+            }
+            $script:badContext
+        }
+
+        $result = @(InModuleScope -ModuleName 'PSRule.Rules.Azure' {
+            FindAzureContext -All $True -WarningAction SilentlyContinue
+        });
+        $result.Length | Should -Be 1;
+        $result[0].Subscription.Id | Should -Be '00000000-0000-0000-0000-000000000001';
+    }
+}
+
+Describe 'Export-AzRuleData' -Tag 'Cmdlet', 'Export-AzRuleData' {
+    It 'Writes an error when no subscription context matches' {
+        Mock -CommandName 'FindAzureContext' -ModuleName 'PSRule.Rules.Azure' -MockWith { }
+        $outputPath = Join-Path -Path $TestDrive -ChildPath 'export';
+
+        $result = Export-AzRuleData -OutputPath $outputPath -Subscription 'missing' -ErrorAction SilentlyContinue -ErrorVariable exportErrors;
+
+        $result | Should -BeNullOrEmpty;
+        # Only the message matters: the process and end blocks also record a silenced Get-Variable lookup.
+        @($exportErrors | Where-Object { "$_" -like '*nothing was exported*' }).Length | Should -Be 1;
+        Test-Path -Path $outputPath | Should -BeFalse;
+    }
+}
+
+#endregion Export-AzRuleData
+
 #region Export-AzRuleTemplateData
 
 Describe 'Export-AzRuleTemplateData' -Tag 'Cmdlet', 'Export-AzRuleTemplateData' {

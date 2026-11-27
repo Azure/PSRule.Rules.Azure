@@ -84,6 +84,7 @@ function Export-AzRuleData {
                 [PSRule.Rules.Azure.Pipeline.ExportSubscriptionScope]::new($_.Subscription.Id, $_.Tenant.Id)
             });
             if ($Null -eq $contextSubscriptions -or $contextSubscriptions.Length -eq 0) {
+                Write-Error -Message 'No subscription context matched the -Subscription, -Tenant or -All values, so nothing was exported.';
                 return;
             }
 
@@ -700,30 +701,41 @@ function FindAzureContext {
 
         # Get subscription contexts
         $context = @(GetAzureContext -ListAvailable:$listAvailable);
-        if ($Null -eq $context -and $context.Length -gt 0) {
+        if ($Null -eq $context -or $context.Length -eq 0) {
             Write-Error -Message 'Could not find an existing context. Use Connect-AzAccount to establish a PowerShell context with Azure.';
             return;
         }
 
-        try {
-            Write-Verbose "[Context] -- Found ($($context.Length)) subscription contexts";
-            $filteredContext = @($context | ForEach-Object -Process {
-                    if (
-                    ($Null -eq $Tenant -or $Tenant.Length -eq 0 -or ($_.Tenant.Id -in $Tenant)) -and
-                    ($Null -eq $Subscription -or $Subscription.Length -eq 0 -or ($_.Subscription.Id -in $Subscription) -or ($_.Subscription.Name -in $Subscription))
-                    ) {
-                        $_;
-                        Write-Verbose "[Context] -- Using subscription: $($_.Subscription.Name), Id=$($_.Subscription.Id), TenantId=$($_.Tenant.Id)";
-                    }
-                })
+        Write-Verbose "[Context] -- Found ($($context.Length)) subscription contexts";
+        # Filter each context on its own, so one context without a tenant or subscription is skipped
+        # instead of discarding every context.
+        $filteredContext = @($context | ForEach-Object -Process {
+                $item = $_;
+                try {
+                    $tenantId = $item.Tenant.Id;
+                    $subscriptionId = $item.Subscription.Id;
+                    $subscriptionName = $item.Subscription.Name;
+                }
+                catch {
+                    Write-Warning -Message "Skipping a subscription context that could not be read. Error: $_";
+                    return;
+                }
+                if ([String]::IsNullOrEmpty($tenantId) -or [String]::IsNullOrEmpty($subscriptionId)) {
+                    Write-Warning -Message 'Skipping a subscription context without a tenant or subscription.';
+                    return;
+                }
+                if (
+                ($Null -eq $Tenant -or $Tenant.Length -eq 0 -or ($tenantId -in $Tenant)) -and
+                ($Null -eq $Subscription -or $Subscription.Length -eq 0 -or ($subscriptionId -in $Subscription) -or ($subscriptionName -in $Subscription))
+                ) {
+                    Write-Verbose "[Context] -- Using subscription: $subscriptionName, Id=$subscriptionId, TenantId=$tenantId";
+                    $item;
+                }
+            })
 
-            Write-Verbose "[Context] -- Using [$($filteredContext.Length)/$($context.Length)] subscription contexts";
+        Write-Verbose "[Context] -- Using [$($filteredContext.Length)/$($context.Length)] subscription contexts";
 
-            return $filteredContext;
-        }
-        catch {
-            Write-Error -Message "Failed to filter contexts. Error: $_";
-        }
+        return $filteredContext;
     }
 }
 
