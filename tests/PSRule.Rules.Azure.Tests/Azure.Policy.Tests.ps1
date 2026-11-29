@@ -68,6 +68,22 @@ Describe 'Azure.Policy' -Tag Policy {
             $ruleResult.TargetName | Should -BeIn 'assignment-002';
         }
 
+        It 'Azure.Policy.AssignmentMessage' {
+            $filteredResult = $result | Where-Object { $_.RuleName -eq 'Azure.Policy.AssignmentMessage' };
+
+            # Fail
+            $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Fail' });
+            $ruleResult | Should -Not -BeNullOrEmpty;
+            $ruleResult.Length | Should -Be 1;
+            $ruleResult.TargetName | Should -BeIn 'assignment-001';
+
+            # Pass
+            $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Pass' });
+            $ruleResult | Should -Not -BeNullOrEmpty;
+            $ruleResult.Length | Should -Be 1;
+            $ruleResult.TargetName | Should -BeIn 'assignment-002';
+        }
+
         It 'Azure.Policy.AssignmentAssignedBy' {
             $filteredResult = $result | Where-Object { $_.RuleName -eq 'Azure.Policy.AssignmentAssignedBy' };
 
