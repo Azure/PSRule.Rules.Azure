@@ -127,6 +127,35 @@ You can use the `inputPath` parameter to limit the analysis to a specific file o
     Assert-PSRule -InputPath 'azure/modules/' -Module $modules -Format File -ErrorAction Stop;
     ```
 
+### Limiting input to changed files
+
+By default, PSRule will scan all files within the input path.
+For a pull request, you may only be interested in the files that have changed.
+Set the `input.ignoreUnchangedPath` option to `true` to ignore files that have not changed.
+
+```yaml title="ps-rule.yaml"
+input:
+  ignoreUnchangedPath: true
+```
+
+PSRule uses git to compare the current commit with the base branch of the pull request.
+By default, the base branch is detected from variables set by the build system.
+If no base branch is detected, PSRule compares with the previous commit.
+Use the `repository.baseRef` option to set a different base branch.
+If git is not available or the comparison fails, PSRule processes all files.
+A shallow checkout may not include the base branch, so fetch enough history for the comparison to work.
+For example, set `fetch-depth: 0` on `actions/checkout`.
+
+!!! Tip
+    Ignoring unchanged files is useful when new rules have been introduced.
+    Existing files in the repository that were not modified by the pull request are not analyzed,
+    so they are not reported as failing the new rules.
+
+For more information, see the [`Input.IgnoreUnchangedPath`][12] and [`Repository.BaseRef`][13] options.
+
+  [12]: https://microsoft.github.io/PSRule/v2/concepts/PSRule/en-US/about_PSRule_Options/#inputignoreunchangedpath
+  [13]: https://microsoft.github.io/PSRule/v2/concepts/PSRule/en-US/about_PSRule_Options/#repositorybaseref
+
 ### Configuring a baseline
 
 You can set the `baseline` parameter to specify the name of a baseline to use.
