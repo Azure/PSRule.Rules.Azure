@@ -84,7 +84,7 @@ function Export-AzRuleData {
                 [PSRule.Rules.Azure.Pipeline.ExportSubscriptionScope]::new($_.Subscription.Id, $_.Tenant.Id)
             });
             if ($Null -eq $contextSubscriptions -or $contextSubscriptions.Length -eq 0) {
-                if ($contextErrors.Count -eq 0) {
+                if (@($contextErrors | Where-Object { $_.FullyQualifiedErrorId -like 'PSRule.Rules.Azure.NoAzureContext*' }).Length -eq 0) {
                     Write-Error -Message 'No Azure subscription context was found to export.';
                 }
                 return;
@@ -704,7 +704,7 @@ function FindAzureContext {
         # Get subscription contexts
         $context = @(GetAzureContext -ListAvailable:$listAvailable);
         if ($Null -eq $context -or $context.Length -eq 0) {
-            Write-Error -Message 'Could not find an existing context. Use Connect-AzAccount to establish a PowerShell context with Azure.';
+            Write-Error -Message 'Could not find an existing context. Use Connect-AzAccount to establish a PowerShell context with Azure.' -ErrorId 'PSRule.Rules.Azure.NoAzureContext';
             return;
         }
 

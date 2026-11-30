@@ -201,6 +201,27 @@ Describe 'Export-AzRuleData' -Tag 'Cmdlet', 'Export-AzRuleData' {
         "$($exportErrors[0])" | Should -BeLike '*Connect-AzAccount*';
         Test-Path -Path $outputPath | Should -BeFalse;
     }
+
+    It 'Writes an error when no subscription matches and a context cannot be read' {
+        Mock -CommandName 'GetAzureContext' -ModuleName 'PSRule.Rules.Azure' -MockWith {
+            [PSCustomObject]@{
+                Subscription = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000001'; Name = 'Test subscription 1' }
+                Tenant       = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000001' }
+            }
+            [PSCustomObject]@{
+                Tenant = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000002' }
+            }
+        }
+        $outputPath = Join-Path -Path $TestDrive -ChildPath 'export-unreadable';
+
+        $records = @(Export-AzRuleData -OutputPath $outputPath -Subscription 'missing' -ErrorAction Continue -WarningAction SilentlyContinue 2>&1);
+
+        $exportErrors = @($records | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] });
+        $records.Length | Should -Be $exportErrors.Length;
+        $exportErrors.Length | Should -Be 1;
+        "$($exportErrors[0])" | Should -BeLike '*No Azure subscription context was found to export*';
+        Test-Path -Path $outputPath | Should -BeFalse;
+    }
 }
 
 #endregion Export-AzRuleData
