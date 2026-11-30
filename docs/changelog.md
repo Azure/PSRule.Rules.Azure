@@ -57,6 +57,8 @@ What's changed since pre-release v1.48.0-B0228:
     [#3920](https://github.com/Azure/PSRule.Rules.Azure/issues/3920)
   - Fixed in-flight export of Defender for Storage settings by @saryn17.
     [#3865](https://github.com/Azure/PSRule.Rules.Azure/issues/3865)
+  - Fixed `Export-AzRuleData` exiting silently with no output when no Azure context is available, one context cannot be read, or no subscription matches the filters by @Motaghi.
+    [#3880](https://github.com/Azure/PSRule.Rules.Azure/issues/3880)
 - Engineering:
   - Bump YamlDotNet to 11.2.5.
 
