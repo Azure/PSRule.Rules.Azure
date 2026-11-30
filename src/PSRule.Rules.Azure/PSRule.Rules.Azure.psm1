@@ -80,11 +80,13 @@ function Export-AzRuleData {
 
         # Get subscriptions
         if (-not $SkipDiscovery) {
-            $contextSubscriptions = @(FindAzureContext -Subscription $Subscription -Tenant $Tenant -All:$All -Verbose:$VerbosePreference | ForEach-Object {
+            $contextSubscriptions = @(FindAzureContext -Subscription $Subscription -Tenant $Tenant -All:$All -Verbose:$VerbosePreference -ErrorVariable contextErrors | ForEach-Object {
                 [PSRule.Rules.Azure.Pipeline.ExportSubscriptionScope]::new($_.Subscription.Id, $_.Tenant.Id)
             });
             if ($Null -eq $contextSubscriptions -or $contextSubscriptions.Length -eq 0) {
-                Write-Error -Message 'No subscription context matched the -Subscription, -Tenant or -All values, so nothing was exported.';
+                if ($contextErrors.Count -eq 0) {
+                    Write-Error -Message 'No Azure subscription context was found to export.';
+                }
                 return;
             }
 
@@ -712,9 +714,16 @@ function FindAzureContext {
         $filteredContext = @($context | ForEach-Object -Process {
                 $item = $_;
                 try {
-                    $tenantId = $item.Tenant.Id;
-                    $subscriptionId = $item.Subscription.Id;
-                    $subscriptionName = $item.Subscription.Name;
+                    $tenantId = $Null;
+                    $subscriptionId = $Null;
+                    $subscriptionName = $Null;
+                    if ($Null -ne $item.Tenant) {
+                        $tenantId = $item.Tenant.Id;
+                    }
+                    if ($Null -ne $item.Subscription) {
+                        $subscriptionId = $item.Subscription.Id;
+                        $subscriptionName = $item.Subscription.Name;
+                    }
                 }
                 catch {
                     Write-Warning -Message "Skipping a subscription context that could not be read. Error: $_";

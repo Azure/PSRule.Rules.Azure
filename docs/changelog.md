@@ -59,6 +59,7 @@ What's changed since pre-release v1.48.0-B0228:
     [#3865](https://github.com/Azure/PSRule.Rules.Azure/issues/3865)
   - Fixed `Export-AzRuleData` exiting silently with no output when no Azure context is available or one context cannot be read by @Motaghi.
     [#3880](https://github.com/Azure/PSRule.Rules.Azure/issues/3880)
+    - An error is also written when no subscription matches the filters.
 - Engineering:
   - Bump YamlDotNet to 11.2.5.
 

@@ -150,6 +150,30 @@ Describe 'FindAzureContext' -Tag 'Cmdlet', 'Export-AzRuleData' {
         $result.Length | Should -Be 1;
         $result[0].Subscription.Id | Should -Be '00000000-0000-0000-0000-000000000001';
     }
+
+    It 'Warns that a context with a null <Missing> is skipped' -TestCases @(
+        @{ Missing = 'Subscription'; Context = [PSCustomObject]@{ Subscription = $Null; Tenant = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000002' } } }
+        @{ Missing = 'Tenant'; Context = [PSCustomObject]@{ Subscription = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000002'; Name = 'Test subscription 2' }; Tenant = $Null } }
+    ) {
+        param($Missing, $Context)
+        $script:badContext = $Context;
+        Mock -CommandName 'GetAzureContext' -ModuleName 'PSRule.Rules.Azure' -MockWith {
+            [PSCustomObject]@{
+                Subscription = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000001'; Name = 'Test subscription 1' }
+                Tenant       = [PSCustomObject]@{ Id = '00000000-0000-0000-0000-000000000001' }
+            }
+            $script:badContext
+        }
+
+        $outcome = InModuleScope -ModuleName 'PSRule.Rules.Azure' {
+            $found = @(FindAzureContext -All $True -WarningAction SilentlyContinue -WarningVariable contextWarnings);
+            [PSCustomObject]@{ Found = $found; Warnings = @($contextWarnings) };
+        }
+        $outcome.Found.Length | Should -Be 1;
+        $outcome.Found[0].Subscription.Id | Should -Be '00000000-0000-0000-0000-000000000001';
+        $outcome.Warnings.Length | Should -Be 1;
+        "$($outcome.Warnings[0])" | Should -BeLike '*without a tenant or subscription*';
+    }
 }
 
 Describe 'Export-AzRuleData' -Tag 'Cmdlet', 'Export-AzRuleData' {
@@ -161,7 +185,20 @@ Describe 'Export-AzRuleData' -Tag 'Cmdlet', 'Export-AzRuleData' {
 
         $result | Should -BeNullOrEmpty;
         # Only the message matters: the process and end blocks also record a silenced Get-Variable lookup.
-        @($exportErrors | Where-Object { "$_" -like '*nothing was exported*' }).Length | Should -Be 1;
+        @($exportErrors | Where-Object { "$_" -like '*No Azure subscription context was found to export*' }).Length | Should -Be 1;
+        Test-Path -Path $outputPath | Should -BeFalse;
+    }
+
+    It 'Writes a single error when there is no Azure context' {
+        Mock -CommandName 'GetAzureContext' -ModuleName 'PSRule.Rules.Azure' -MockWith { }
+        $outputPath = Join-Path -Path $TestDrive -ChildPath 'export-no-context';
+
+        $records = @(Export-AzRuleData -OutputPath $outputPath -ErrorAction Continue 2>&1);
+
+        $exportErrors = @($records | Where-Object { $_ -is [System.Management.Automation.ErrorRecord] });
+        $records.Length | Should -Be $exportErrors.Length;
+        $exportErrors.Length | Should -Be 1;
+        "$($exportErrors[0])" | Should -BeLike '*Connect-AzAccount*';
         Test-Path -Path $outputPath | Should -BeFalse;
     }
 }
