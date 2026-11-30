@@ -709,8 +709,7 @@ function FindAzureContext {
         }
 
         Write-Verbose "[Context] -- Found ($($context.Length)) subscription contexts";
-        # Filter each context on its own, so one context without a tenant or subscription is skipped
-        # instead of discarding every context.
+        # Filter each context on its own. A context without a tenant or subscription is skipped and the other contexts are still used.
         $filteredContext = @($context | ForEach-Object -Process {
                 $item = $_;
                 try {
