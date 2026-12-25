@@ -59,6 +59,8 @@ What's changed since pre-release v1.48.0-B0228:
     [#3865](https://github.com/Azure/PSRule.Rules.Azure/issues/3865)
 - Engineering:
   - Bump YamlDotNet to 11.2.5.
+  - Require PowerShell 7.6 LTS for v2 and drop Windows PowerShell 5.1 support.
+    [#4012](https://github.com/Azure/PSRule.Rules.Azure/issues/4012)
 
 ## v1.48.0-B0228 (pre-release)
 

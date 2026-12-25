@@ -13,7 +13,7 @@
     ModuleVersion          = '0.0.1'
 
     # Supported PSEditions
-    CompatiblePSEditions   = 'Core', 'Desktop'
+    CompatiblePSEditions   = 'Core'
 
     # ID used to uniquely identify this module
     GUID                   = 'bce66f73-3809-4740-b3c3-f52958e7ab51'
@@ -32,20 +32,14 @@
 
 This project uses GitHub Issues to track bugs and feature requests. See GitHub project for more information.'
 
-    # Minimum version of the Windows PowerShell engine required by this module
-    PowerShellVersion      = '5.1'
+    # Minimum version of PowerShell required by this module
+    PowerShellVersion      = '7.6'
 
-    # Name of the Windows PowerShell host required by this module
+    # Name of the PowerShell host required by this module
     # PowerShellHostName = ''
 
-    # Minimum version of the Windows PowerShell host required by this module
+    # Minimum version of the PowerShell host required by this module
     # PowerShellHostVersion = ''
-
-    # Minimum version of Microsoft .NET Framework required by this module. This prerequisite is valid for the PowerShell Desktop edition only.
-    DotNetFrameworkVersion = '4.7.2'
-
-    # Minimum version of the common language runtime (CLR) required by this module. This prerequisite is valid for the PowerShell Desktop edition only.
-    # CLRVersion = ''
 
     # Processor architecture (None, X86, Amd64) required by this module
     # ProcessorArchitecture = ''

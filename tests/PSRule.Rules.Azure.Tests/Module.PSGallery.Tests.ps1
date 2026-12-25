@@ -43,6 +43,12 @@ Describe 'PSRule.Rules.Azure' -Tag 'PowerShellGallery' {
             $result.LicenseUri | Should -Not -BeNullOrEmpty;
             $result.ReleaseNotes | Should -Not -BeNullOrEmpty;
         }
+
+        It 'Requires PowerShell 7.6 or later' {
+            $result.PowerShellVersion | Should -Be '7.6';
+            $result.CompatiblePSEditions | Should -Be @('Core');
+            $result.DotNetFrameworkVersion | Should -BeNullOrEmpty;
+        }
     }
 
     # Context 'Static analysis' {

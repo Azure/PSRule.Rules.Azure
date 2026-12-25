@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\PSRule.Common.props" />
   <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
     <PackageId>Microsoft.PSRule.Rules.Azure</PackageId>
     <ProjectGuid>{d4302b6a-19d3-4f6a-8ef7-448d2c3e393c}</ProjectGuid>
     <PackageReadmeFile>README.md</PackageReadmeFile>

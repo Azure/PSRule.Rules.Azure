@@ -6,7 +6,7 @@
     <RootNamespace>PSRule.Rules.Azure.Tool</RootNamespace>
     <OutputType>Exe</OutputType>
     <ProjectGuid>{bbcf0ff2-5324-41e7-9656-b6023bc488d5}</ProjectGuid>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <StartupObject>PSRule.Rules.Azure.Tool.Program</StartupObject>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
@@ -27,8 +27,8 @@
     <PackageReference Include="System.CommandLine" Version="2.0.11" />
     <PackageReference Include="Azure.Identity" Version="1.21.0" />
     <PackageReference Include="Azure.Identity.Broker" Version="1.7.0" />
-    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.6" />
-    <PackageReference Include="System.Management.Automation" Version="7.4.13" />
+    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.10" />
+    <PackageReference Include="System.Management.Automation" Version="7.6.10" />
     <PackageReference Include="Microsoft.PSRule.Types" Version="3.0.0-b0783" />
   </ItemGroup>
 
