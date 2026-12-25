@@ -2493,5 +2493,154 @@
       },
       "licenseType": "Windows_Server"
     }
+  },
+  {
+    "ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-incremental",
+    "Id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-incremental",
+    "Location": "region",
+    "ResourceName": "snap-incremental",
+    "Name": "snap-incremental",
+    "Properties": {
+      "osType": "Windows",
+      "creationData": {
+        "createOption": "Copy",
+        "sourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/disks/disk-A"
+      },
+      "incremental": true,
+      "diskSizeGB": 127,
+      "provisioningState": "Succeeded"
+    },
+    "ResourceGroupName": "test-rg",
+    "Type": "Microsoft.Compute/snapshots",
+    "ResourceType": "Microsoft.Compute/snapshots",
+    "Sku": {
+      "Name": "Standard_LRS",
+      "Tier": "Standard",
+      "Size": null,
+      "Family": null,
+      "Model": null,
+      "Capacity": null
+    },
+    "Tags": null,
+    "SubscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-full-explicit",
+    "Id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-full-explicit",
+    "Location": "region",
+    "ResourceName": "snap-full-explicit",
+    "Name": "snap-full-explicit",
+    "Properties": {
+      "osType": "Windows",
+      "creationData": {
+        "createOption": "Copy",
+        "sourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/disks/disk-A"
+      },
+      "incremental": false,
+      "diskSizeGB": 127,
+      "provisioningState": "Succeeded"
+    },
+    "ResourceGroupName": "test-rg",
+    "Type": "Microsoft.Compute/snapshots",
+    "ResourceType": "Microsoft.Compute/snapshots",
+    "Sku": {
+      "Name": "Standard_LRS",
+      "Tier": "Standard",
+      "Size": null,
+      "Family": null,
+      "Model": null,
+      "Capacity": null
+    },
+    "Tags": null,
+    "SubscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-copystart-incremental",
+    "Id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-copystart-incremental",
+    "Location": "region",
+    "ResourceName": "snap-copystart-incremental",
+    "Name": "snap-copystart-incremental",
+    "Properties": {
+      "osType": "Linux",
+      "creationData": {
+        "createOption": "CopyStart",
+        "sourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/disks/disk-A"
+      },
+      "incremental": true,
+      "diskSizeGB": 127,
+      "provisioningState": "Succeeded"
+    },
+    "ResourceGroupName": "test-rg",
+    "Type": "Microsoft.Compute/snapshots",
+    "ResourceType": "Microsoft.Compute/snapshots",
+    "Sku": {
+      "Name": "Standard_ZRS",
+      "Tier": "Standard",
+      "Size": null,
+      "Family": null,
+      "Model": null,
+      "Capacity": null
+    },
+    "Tags": null,
+    "SubscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-copystart-default",
+    "Id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-copystart-default",
+    "Location": "region",
+    "ResourceName": "snap-copystart-default",
+    "Name": "snap-copystart-default",
+    "Properties": {
+      "osType": "Linux",
+      "creationData": {
+        "createOption": "CopyStart",
+        "sourceResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/disks/disk-A"
+      },
+      "diskSizeGB": 127,
+      "provisioningState": "Succeeded"
+    },
+    "ResourceGroupName": "test-rg",
+    "Type": "Microsoft.Compute/snapshots",
+    "ResourceType": "Microsoft.Compute/snapshots",
+    "Sku": {
+      "Name": "Standard_LRS",
+      "Tier": "Standard",
+      "Size": null,
+      "Family": null,
+      "Model": null,
+      "Capacity": null
+    },
+    "Tags": null,
+    "SubscriptionId": "00000000-0000-0000-0000-000000000000"
+  },
+  {
+    "ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-import",
+    "Id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Compute/snapshots/snap-import",
+    "Location": "region",
+    "ResourceName": "snap-import",
+    "Name": "snap-import",
+    "Properties": {
+      "osType": "Windows",
+      "creationData": {
+        "createOption": "Import",
+        "storageAccountId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/test-rg/providers/Microsoft.Storage/storageAccounts/storage-A",
+        "sourceUri": "https://storage-A.blob.core.windows.net/vhds/disk.vhd"
+      },
+      "diskSizeGB": 127,
+      "provisioningState": "Succeeded"
+    },
+    "ResourceGroupName": "test-rg",
+    "Type": "Microsoft.Compute/snapshots",
+    "ResourceType": "Microsoft.Compute/snapshots",
+    "Sku": {
+      "Name": "Standard_LRS",
+      "Tier": "Standard",
+      "Size": null,
+      "Family": null,
+      "Model": null,
+      "Capacity": null
+    },
+    "Tags": null,
+    "SubscriptionId": "00000000-0000-0000-0000-000000000000"
   }
 ]
