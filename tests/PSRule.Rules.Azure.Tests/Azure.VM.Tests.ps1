@@ -636,6 +636,33 @@ Describe 'Azure.VM' -Tag 'VM' {
             $ruleResult.TargetName | Should -BeIn 'vm-H', 'vm-I';
             $ruleResult.Length | Should -Be 2
         }
+
+        It 'Azure.VM.IncrementalSnapshot' {
+            $filteredResult = $result | Where-Object { $_.RuleName -eq 'Azure.VM.IncrementalSnapshot' };
+
+            # Skip non-Copy snapshots
+            $ruleResult = @($filteredResult | Where-Object {
+                    $_.Outcome -eq 'None' -and $_.OutcomeReason -eq 'PreconditionFail' -and $_.TargetType -eq 'Microsoft.Compute/snapshots'
+                });
+            $ruleResult | Should -Not -BeNullOrEmpty;
+            $ruleResult.Length | Should -Be 1;
+            $ruleResult.TargetName | Should -Contain 'snap-import';
+
+            # Fail
+            $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Fail' });
+            $ruleResult | Should -Not -BeNullOrEmpty;
+            $ruleResult.Length | Should -Be 3;
+            $ruleResult.TargetName | Should -Contain 'disk-A-snap';
+            $ruleResult.TargetName | Should -Contain 'snap-full-explicit';
+            $ruleResult.TargetName | Should -Contain 'snap-copystart-default';
+
+            # Pass
+            $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Pass' });
+            $ruleResult | Should -Not -BeNullOrEmpty;
+            $ruleResult.Length | Should -Be 2;
+            $ruleResult.TargetName | Should -Contain 'snap-incremental';
+            $ruleResult.TargetName | Should -Contain 'snap-copystart-incremental';
+        }
     }
 
     Context 'Resource name - VM' {
@@ -1188,6 +1215,22 @@ Describe 'Azure.VM' -Tag 'VM' {
             $ruleResult | Should -Not -BeNullOrEmpty;
             $ruleResult.Length | Should -Be 2;
             $ruleResult.TargetName | Should -BeIn 'vm-A-disk1', 'vm-A-disk2';
+        }
+
+        It 'Azure.VM.IncrementalSnapshot' {
+            $filteredResult = $result | Where-Object { $_.RuleName -eq 'Azure.VM.IncrementalSnapshot' };
+
+            # Fail
+            $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Fail' });
+            $ruleResult | Should -Not -BeNullOrEmpty;
+            $ruleResult.Length | Should -Be 1;
+            $ruleResult.TargetName | Should -Contain 'snap-template-default';
+
+            # Pass
+            $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Pass' });
+            $ruleResult | Should -Not -BeNullOrEmpty;
+            $ruleResult.Length | Should -Be 1;
+            $ruleResult.TargetName | Should -Contain 'snap-template-incremental';
         }
 
         It 'Azure.VM.UseHybridUseBenefit' {
