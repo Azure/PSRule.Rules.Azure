@@ -199,6 +199,39 @@
             "tags": "[parameters('tags')]"
         },
         {
+            "type": "Microsoft.Compute/snapshots",
+            "apiVersion": "2025-01-02",
+            "name": "snap-template-incremental",
+            "location": "[parameters('location')]",
+            "sku": {
+                "name": "Standard_ZRS"
+            },
+            "properties": {
+                "creationData": {
+                    "createOption": "Copy",
+                    "sourceResourceId": "[resourceId('Microsoft.Compute/disks', 'vm-A-disk1')]"
+                },
+                "incremental": true
+            },
+            "tags": "[parameters('tags')]"
+        },
+        {
+            "type": "Microsoft.Compute/snapshots",
+            "apiVersion": "2025-01-02",
+            "name": "snap-template-default",
+            "location": "[parameters('location')]",
+            "sku": {
+                "name": "Standard_LRS"
+            },
+            "properties": {
+                "creationData": {
+                    "createOption": "Copy",
+                    "sourceResourceId": "[resourceId('Microsoft.Compute/disks', 'vm-A-disk1')]"
+                }
+            },
+            "tags": "[parameters('tags')]"
+        },
+        {
             "type": "Microsoft.Compute/availabilitySets",
             "apiVersion": "2021-03-01",
             "name": "[variables('availabilitySetName')]",

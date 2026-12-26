@@ -36,6 +36,9 @@ What's changed since pre-release v1.48.0-B0228:
   - Azure Fleet:
     - Added `Azure.Fleet.SecureBoot` to require Trusted Launch/Confidential VM with Secure Boot for fleet VM profiles by @l46983284-cpu.
       [#3729](https://github.com/Azure/PSRule.Rules.Azure/issues/3729)
+  - Virtual Machines:
+    - Added `Azure.VM.IncrementalSnapshot` to recommend incremental snapshots for managed disks.
+      [#4016](https://github.com/Azure/PSRule.Rules.Azure/issues/4016)
 - General improvements:
   - Added support for resolving filtered subnet IDs from existing virtual networks during Bicep expansion.
     [#2159](https://github.com/Azure/PSRule.Rules.Azure/issues/2159)
