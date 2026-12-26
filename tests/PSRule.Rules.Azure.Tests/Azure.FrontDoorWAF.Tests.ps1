@@ -49,8 +49,8 @@ Describe 'Azure.FrontDoorWAF' -Tag 'Network', 'FrontDoorWAF' {
             # Pass
             $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Pass' });
             $ruleResult | Should -Not -BeNullOrEmpty;
-            $ruleResult.Length | Should -Be 3;
-            $ruleResult.TargetName | Should -Be 'frontdoorwaf-A', 'frontdoorwaf-C', 'frontdoorwaf-D';
+            $ruleResult.Length | Should -Be 5;
+            $ruleResult.TargetName | Should -Be 'frontdoorwaf-A', 'frontdoorwaf-C', 'frontdoorwaf-D', 'frontdoorwaf-E', 'frontdoorwaf-F';
         }
         It 'Azure.FrontDoorWAF.PreventionMode' {
             $filteredResult = $result | Where-Object { $_.RuleName -eq 'Azure.FrontDoorWAF.PreventionMode' };
@@ -64,8 +64,8 @@ Describe 'Azure.FrontDoorWAF' -Tag 'Network', 'FrontDoorWAF' {
             # Pass
             $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Pass' });
             $ruleResult | Should -Not -BeNullOrEmpty;
-            $ruleResult.Length | Should -Be 3;
-            $ruleResult.TargetName | Should -Be 'frontdoorwaf-A', 'frontdoorwaf-B', 'frontdoorwaf-D';
+            $ruleResult.Length | Should -Be 5;
+            $ruleResult.TargetName | Should -Be 'frontdoorwaf-A', 'frontdoorwaf-B', 'frontdoorwaf-D', 'frontdoorwaf-E', 'frontdoorwaf-F';
         }
         It 'Azure.FrontDoorWAF.Exclusions' {
             $filteredResult = $result | Where-Object { $_.RuleName -eq 'Azure.FrontDoorWAF.Exclusions' };
@@ -79,8 +79,8 @@ Describe 'Azure.FrontDoorWAF' -Tag 'Network', 'FrontDoorWAF' {
             # Pass
             $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Pass' });
             $ruleResult | Should -Not -BeNullOrEmpty;
-            $ruleResult.Length | Should -Be 3;
-            $ruleResult.TargetName | Should -Be 'frontdoorwaf-A', 'frontdoorwaf-B', 'frontdoorwaf-D';
+            $ruleResult.Length | Should -Be 5;
+            $ruleResult.TargetName | Should -Be 'frontdoorwaf-A', 'frontdoorwaf-B', 'frontdoorwaf-D', 'frontdoorwaf-E', 'frontdoorwaf-F';
         }
         It 'Azure.FrontDoorWAF.RuleGroups' {
             $filteredResult = $result | Where-Object { $_.RuleName -eq 'Azure.FrontDoorWAF.RuleGroups' };
@@ -88,14 +88,14 @@ Describe 'Azure.FrontDoorWAF' -Tag 'Network', 'FrontDoorWAF' {
             # Fail
             $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Fail' });
             $ruleResult | Should -Not -BeNullOrEmpty;
-            $ruleResult.Length | Should -Be 1;
-            $ruleResult.TargetName | Should -Be 'frontdoorwaf-C';
+            $ruleResult.Length | Should -Be 2;
+            $ruleResult.TargetName | Should -Be 'frontdoorwaf-C', 'frontdoorwaf-F';
 
             # Pass
             $ruleResult = @($filteredResult | Where-Object { $_.Outcome -eq 'Pass' });
             $ruleResult | Should -Not -BeNullOrEmpty;
-            $ruleResult.Length | Should -Be 3;
-            $ruleResult.TargetName | Should -Be 'frontdoorwaf-A', 'frontdoorwaf-B', 'frontdoorwaf-D';
+            $ruleResult.Length | Should -Be 4;
+            $ruleResult.TargetName | Should -Be 'frontdoorwaf-A', 'frontdoorwaf-B', 'frontdoorwaf-D', 'frontdoorwaf-E';
         }
     }
 }

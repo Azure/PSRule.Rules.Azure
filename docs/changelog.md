@@ -57,6 +57,8 @@ What's changed since pre-release v1.48.0-B0228:
     [#3920](https://github.com/Azure/PSRule.Rules.Azure/issues/3920)
   - Fixed in-flight export of Defender for Storage settings by @saryn17.
     [#3865](https://github.com/Azure/PSRule.Rules.Azure/issues/3865)
+  - Fixed false positive of `Azure.FrontDoorWAF.RuleGroups` when managed rule sets are listed in a different order by @GTosetti.
+    [#3993](https://github.com/Azure/PSRule.Rules.Azure/issues/3993)
 - Engineering:
   - Bump YamlDotNet to 11.2.5.
 
