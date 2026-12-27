@@ -27,26 +27,26 @@
       },
       "System.Management.Automation": {
         "type": "Direct",
-        "requested": "[7.6.10, )",
-        "resolved": "7.6.10",
-        "contentHash": "vyWp1m8wGUQMifx9BxeU8dQBytEtX9E/ILYXKrl9vTP2YkfNwF6GX8QkFNt2Wmd9Gbe3KtrtlWn5hZzmVXQ9zg==",
+        "requested": "[7.6.11, )",
+        "resolved": "7.6.11",
+        "contentHash": "px41XrqtcZUAQtEwBB4kxIzMB3zLfnhcKqJK/ajT8kqBjQmkm720YxDAfCG0hWOlDtIqyqzrRoxiBq/1FkmOZQ==",
         "dependencies": {
           "Microsoft.ApplicationInsights": "2.23.0",
           "Microsoft.Management.Infrastructure": "3.0.0",
-          "Microsoft.PowerShell.CoreCLR.Eventing": "7.6.10",
+          "Microsoft.PowerShell.CoreCLR.Eventing": "7.6.11",
           "Microsoft.PowerShell.Native": "700.0.2",
           "Microsoft.Security.Extensions": "1.4.0",
-          "Microsoft.Win32.Registry.AccessControl": "10.0.15",
+          "Microsoft.Win32.Registry.AccessControl": "10.0.16",
           "Newtonsoft.Json": "13.0.4",
-          "System.CodeDom": "10.0.15",
-          "System.Configuration.ConfigurationManager": "10.0.15",
-          "System.Diagnostics.EventLog": "10.0.15",
-          "System.DirectoryServices": "10.0.15",
-          "System.Management": "10.0.15",
-          "System.Security.Cryptography.Pkcs": "10.0.15",
-          "System.Security.Cryptography.ProtectedData": "10.0.15",
-          "System.Security.Permissions": "10.0.15",
-          "System.Windows.Extensions": "10.0.15"
+          "System.CodeDom": "10.0.16",
+          "System.Configuration.ConfigurationManager": "10.0.16",
+          "System.Diagnostics.EventLog": "10.0.16",
+          "System.DirectoryServices": "10.0.16",
+          "System.Management": "10.0.16",
+          "System.Security.Cryptography.Pkcs": "10.0.16",
+          "System.Security.Cryptography.ProtectedData": "10.0.16",
+          "System.Security.Permissions": "10.0.16",
+          "System.Windows.Extensions": "10.0.16"
         }
       },
       "YamlDotNet": {
@@ -89,10 +89,10 @@
       },
       "Microsoft.PowerShell.CoreCLR.Eventing": {
         "type": "Transitive",
-        "resolved": "7.6.10",
-        "contentHash": "reBj4l8d5PXCF0ZDbUWbnD93J2rlIMCe7cq5FJJK8n7944tO8jB0Cl9f3FSfNZv7Ovf3i751gkRrMQqf8jwiYw==",
+        "resolved": "7.6.11",
+        "contentHash": "bg8F4NoA52tJiBsqDKVhmcb7XFwMSNsxVn9ZHGdilA215Of3g+29JrTAeBMwV7ZEzD/3eG7hx9BWtVmFTRj6rg==",
         "dependencies": {
-          "System.Diagnostics.EventLog": "10.0.15"
+          "System.Diagnostics.EventLog": "10.0.16"
         }
       },
       "Microsoft.PowerShell.Native": {
@@ -112,32 +112,32 @@
       },
       "Microsoft.Win32.Registry.AccessControl": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "sMQjlWtUdmIWmxxCXMOdAdhu/tTA97Q2Er91MDDculWl0ziNTK7wLJp3Ayc6HgCH1gb3SfOI84zWPxNtWdRdVg=="
+        "resolved": "10.0.16",
+        "contentHash": "tHNhTdQuNTF+XMXX13rbIv/AX9R0NZWbMPtxW4xLN4u86OsIL4fgufb4katwCNc/UrRci2HkT+4oGxDmPnCKKg=="
       },
       "System.CodeDom": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "6oO8bbuYBjHWA9lZgDYRzVwtDwN5M1uW8MUcjiEHcHIEKM9B+xolkxVY9NCqzEn8yqGonMaat44cYKvv9TgYXw=="
+        "resolved": "10.0.16",
+        "contentHash": "h9R3zkggJXXxK5O4tR1Ile66oqBcGrK30HOF4dku4AflxJTU+suDFUIhBNAl39/w1z0868eRs5OOKZlQaIuZ/A=="
       },
       "System.Configuration.ConfigurationManager": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "AIJMj3a6xpgisz8lkBetOJB0gwVcX5EbKi282IkBnDISubkPnY3BIUxztARim3+mwTMF84+/z81cBAvXdy1l6A==",
+        "resolved": "10.0.16",
+        "contentHash": "67tfauY56OpHOgERYLx+TSR3b8pfFgaGq2dmJ4pBMzEeTMzF/y4lb1z7ifi+zp8X376oZW4zdusK6CyvecjheA==",
         "dependencies": {
-          "System.Diagnostics.EventLog": "10.0.15",
-          "System.Security.Cryptography.ProtectedData": "10.0.15"
+          "System.Diagnostics.EventLog": "10.0.16",
+          "System.Security.Cryptography.ProtectedData": "10.0.16"
         }
       },
       "System.Diagnostics.EventLog": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "d1ynyO/BvCyi8SI1m6/xASazxrZm20V/mTDJay4qmL947RsA5MEiMk1JWvafw6JX005VVBAHvjWQP1dRRBvYKw=="
+        "resolved": "10.0.16",
+        "contentHash": "GXiV+e8OfUV0IKyZc103jnnL4UR3t8c1iTopRLO5/vrtI7SvtsdLhLwz94GU7fDT1Z+t9slpfqmj8PDunjUTeA=="
       },
       "System.DirectoryServices": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "XSBOrvvXRiFQBj1B5eydEpiuifGSmeub9NHMWVdWN91KII5wYdk6SLQeL9yJWANOCJp1m7MeWgF4xOJlJGA+kQ=="
+        "resolved": "10.0.16",
+        "contentHash": "DRlDhWdN0JUzWseZyB1vIcrBlGcy+Mb2T3noIq2kbuf7jr9Dt/NLuwbTLCPAv/oQdNPvkOe1dNukbnpTB7FZ7A=="
       },
       "System.IO.Hashing": {
         "type": "Transitive",
@@ -146,34 +146,34 @@
       },
       "System.Management": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "U21LynVbH2ayLFLTqlLnd3hx52Fe/acpCXO4BAUIqfWs8CwFWT0zxlg8WR2+LZ7zcLgi/d08eq7rp4iLMMt+4w==",
+        "resolved": "10.0.16",
+        "contentHash": "x6pnKN/1OSWUGo5PHHvu6ataKhHfUmAEZMfjrlvyF7y7bOIdOXhEXDDHOo47LfzS2QMO+sjdghMwr7hjlUTy4Q==",
         "dependencies": {
-          "System.CodeDom": "10.0.15"
+          "System.CodeDom": "10.0.16"
         }
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "4jEv/lXDuQkh60lPU3hlwASErXdv1ZMKmsxVuBfZWiVKT5Q2QGo58kTa6rN519+PU+m4Hsj1m3yT8fN+Xw0XZw=="
+        "resolved": "10.0.16",
+        "contentHash": "gRnExUQuTqqhqKjmluyrH+oALicoAA+2wXWgT4zEIwOdLkNdcZwnUh4nEjyNh1HjhFEQLDwA2fCibQaNbMPKag=="
       },
       "System.Security.Cryptography.ProtectedData": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "AG49oTxB0R4YQJzeIIHRgqyaI3SOT8Q8vEfGUcju2WxOvsBkDJU4FKTQ8gYQAYCxmHOHqyJL0UDGcCf8nzRoiw=="
+        "resolved": "10.0.16",
+        "contentHash": "OQ//5KAkMYVd4qboo5sUKfYZW+BDprAgx7wzLNBkNXB1+hmh8u0GIglDwakZ2rEDUHpczbIipqlIfNscAPV2tw=="
       },
       "System.Security.Permissions": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "aBmkamBk6CWhu/REmMfzULBTqWTztA9/qWaTkqnyupkHw5UuIHJ1d+g9jDM0CE6DFUkrcuYBptbNHrxx2Qyi/A==",
+        "resolved": "10.0.16",
+        "contentHash": "oD5oKmYx92VtktdorXlv+EgMq8pGOp93djizjJOzI9GO7OaT46UaUMh431h2sVtFL3utxQ7FfSbdh0WdORD4JA==",
         "dependencies": {
-          "System.Windows.Extensions": "10.0.15"
+          "System.Windows.Extensions": "10.0.16"
         }
       },
       "System.Windows.Extensions": {
         "type": "Transitive",
-        "resolved": "10.0.15",
-        "contentHash": "eqPKkG8zVLp/gUW4lO1f4i0MnYRxQ1rmk2+3/VoPoqwwfCWUT5Be1aPFIkbP9p2LuWUGmSsqM1ub98l6jPpAvA=="
+        "resolved": "10.0.16",
+        "contentHash": "779MhnPxuVN+axeFWTOXiRDKZnu6dGi1eusn7blO2EdRrAvozjmvIoev+qpI6Q+u5Fim0cnHRWUQRUiAbnpTCw=="
       }
     }
   }
