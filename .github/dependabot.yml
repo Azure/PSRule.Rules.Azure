@@ -34,6 +34,18 @@ updates:
     ignore:
       - dependency-name: gitversion.tool
 
+      # Allow bumping patch version only.
+      - dependency-name: Microsoft.PowerShell.SDK
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+
+      # Allow bumping patch version only.
+      - dependency-name: System.Management.Automation
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+
   # Maintain dependencies for GitHub Actions
   - package-ecosystem: github-actions
     directory: '/'
