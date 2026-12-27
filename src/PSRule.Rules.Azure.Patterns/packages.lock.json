@@ -4,11 +4,11 @@
     ".NETStandard,Version=v2.0": {
       "Azure.Containers.ContainerRegistry": {
         "type": "Direct",
-        "requested": "[1.3.0, )",
-        "resolved": "1.3.0",
-        "contentHash": "HdMOq1Q4rKNGEAJdJHBdt0ifzeSdFL0hX8/NleMQNsK1sbs0mL1I1sjZj2SgVGdNd2oHs+ArOFreRo4So9Yi5Q==",
+        "requested": "[1.4.0, )",
+        "resolved": "1.4.0",
+        "contentHash": "1OAybmIck9ydvBxMwco9iB0r1dOhNceoJruqe7xUI72w6uYt3MG9CbzOHO1QGoCItVkM6U1fZ+dzMQc4b+dT0g==",
         "dependencies": {
-          "Azure.Core": "1.50.0"
+          "Azure.Core": "1.63.0"
         }
       },
       "Azure.Core": {
