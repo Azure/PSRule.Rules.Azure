@@ -95,9 +95,6 @@ jobs:
           - os: windows-latest
             rid: win-x64
             shell: pwsh
-          - os: windows-latest
-            rid: win-x64
-            shell: powershell
           - os: ubuntu-latest
             rid: linux-x64
             shell: pwsh
@@ -117,19 +114,9 @@ jobs:
         with:
           global-json-file: global.json
 
-      - if: ${{ matrix.shell == 'pwsh' }}
-        name: Install dependencies (PowerShell)
+      - name: Install dependencies (PowerShell)
         shell: pwsh
         timeout-minutes: 3
-        run: |
-          ./scripts/pipeline-deps.ps1;
-          Import-Module ./scripts/dependencies.psm1 -Force;
-          Install-Dependencies -Dev -Repository 'PSGallery' -TrustRepository;
-
-      - if: ${{ matrix.shell == 'powershell' }}
-        name: Install dependencies (Windows PowerShell)
-        shell: powershell
-        timeout-minutes: 5
         run: |
           ./scripts/pipeline-deps.ps1;
           Import-Module ./scripts/dependencies.psm1 -Force;
@@ -141,16 +128,9 @@ jobs:
           name: Module
           path: ./out/modules/PSRule.Rules.Azure
 
-      - if: ${{ matrix.shell == 'pwsh' }}
-        name: Test module (PowerShell)
+      - name: Test module (PowerShell)
         shell: pwsh
         timeout-minutes: 15
-        run: Invoke-Build TestModule -Configuration Release -AssertStyle GitHubActions
-
-      - if: ${{ matrix.shell == 'powershell' }}
-        name: Test module (Windows PowerShell)
-        shell: powershell
-        timeout-minutes: 30
         run: Invoke-Build TestModule -Configuration Release -AssertStyle GitHubActions
 
   build_docs:

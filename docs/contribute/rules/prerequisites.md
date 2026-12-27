@@ -22,7 +22,7 @@ Otherwise you can follow the instructions below to set up your local development
 
 PSRule for Azure requires the following dependencies for development:
 
-- **.NET SDK 8.0** &mdash; is used for building the project and core features.
+- **.NET SDK 10.0** &mdash; is used for building the project and core features.
 - **PowerShell** &mdash; is used for building the project, running the rules tests, and development of some rules.
 - **Az PowerShell module** &mdash; is used for exporting Azure resources and policies (in-flight).
 

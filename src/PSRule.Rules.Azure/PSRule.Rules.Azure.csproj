@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="..\PSRule.Common.props" />
   <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Microsoft.PSRule.Rules.Azure.Core</AssemblyName>
     <RootNamespace>PSRule.Rules.Azure</RootNamespace>
     <OutputType>Library</OutputType>
@@ -21,8 +22,8 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="PowerShellStandard.Library" Version="5.1.1" PrivateAssets="All" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.Management.Automation" Version="7.6.10" PrivateAssets="All" />
     <PackageReference Include="YamlDotNet" Version="11.2.5-unity-compatible-0001" />
   </ItemGroup>
 
