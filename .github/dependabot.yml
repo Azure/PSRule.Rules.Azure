@@ -18,14 +18,33 @@ updates:
       # Group PowerShell packages that have inter-dependencies
       dev-powershell:
         update-types:
-          - minor
           - patch
         patterns:
           - System.Management.Automation
           - Microsoft.PowerShell.SDK
+
+      dev-dotnet:
+        patterns:
+          - Microsoft.NET.Test.Sdk
+          - Microsoft.CodeAnalysis.NetAnalyzers
+          - xunit
+          - xunit.runner.visualstudio
+          - Microsoft.SourceLink.GitHub
+
     ignore:
       - dependency-name: gitversion.tool
-      - dependency-name: YamlDotNet # Ignore YamlDotNet updates until the next major release to avoid breaking changes in PSRule
+
+      # Allow bumping patch version only.
+      - dependency-name: Microsoft.PowerShell.SDK
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+
+      # Allow bumping patch version only.
+      - dependency-name: System.Management.Automation
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
 
   # Maintain dependencies for GitHub Actions
   - package-ecosystem: github-actions
