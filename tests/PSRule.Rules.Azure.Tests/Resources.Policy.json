@@ -261,7 +261,13 @@
                 "createdBy": "00000000-0000-0000-0000-000000000000",
                 "updatedBy": "00000000-0000-0000-0000-000000000000"
             },
-            "enforcementMode": "Default"
+            "enforcementMode": "Default",
+            "nonComplianceMessages": [
+                {
+                    "policyDefinitionReferenceId": "16686347626800927871",
+                    "message": "Resources are required to be deployed in a specific location."
+                }
+            ]
         },
         "Sku": {
             "name": "A1",

@@ -18,6 +18,14 @@ Rule 'Azure.Policy.AssignmentDescriptors' -Ref 'AZR-000143' -Type 'Microsoft.Aut
     $Assert.HasFieldValue($TargetObject, 'properties.description');
 }
 
+# Synopsis: Policy assignments should set a default non-compliance message.
+Rule 'Azure.Policy.AssignmentMessage' -Ref 'AZR-000546' -Type 'Microsoft.Authorization/policyAssignments' -Tag @{ release = 'GA'; ruleSet = '2026_09'; 'Azure.WAF/pillar' = 'Operational Excellence'; } {
+    $messages = @($TargetObject.properties.nonComplianceMessages | Where-Object {
+        -not [string]::IsNullOrWhiteSpace($_.message) -and [string]::IsNullOrEmpty($_.policyDefinitionReferenceId)
+    });
+    $Assert.Greater($messages, '.', 0);
+}
+
 # Synopsis: Policy assignments require assignedBy metadata.
 Rule 'Azure.Policy.AssignmentAssignedBy' -Ref 'AZR-000144' -Type 'Microsoft.Authorization/policyAssignments' -Tag @{ release = 'GA'; ruleSet = '2021_06'; 'Azure.WAF/pillar' = 'Operational Excellence'; } {
     $Assert.HasFieldValue($TargetObject, 'properties.metadata.assignedBy');
