@@ -45,7 +45,7 @@ if ($Env:FORCE_PUBLISH -eq 'true') {
     $forcePublish = $True;
 }
 
-if ($Env:BUILD_SOURCEBRANCH -like '*/tags/*' -and $Env:BUILD_SOURCEBRANCHNAME -like 'v1.*') {
+if ($Env:BUILD_SOURCEBRANCH -like '*/tags/*' -and $Env:BUILD_SOURCEBRANCHNAME -match '^v\d+\.') {
     $Build = $Env:BUILD_SOURCEBRANCHNAME.Substring(1);
 }
 
@@ -135,22 +135,6 @@ task VersionModule ModuleDependencies, {
     };
     Update-ModuleManifest -Path $manifestPath -RequiredModules $requiredModules;
 
-    # Update -nodeps manifest
-    $manifestPath = Join-Path -Path $modulePath -ChildPath PSRule.Rules.Azure-nodeps.psd1;
-    if (![String]::IsNullOrEmpty($Build)) {
-        # Update module version
-        if (![String]::IsNullOrEmpty($version)) {
-            Write-Verbose -Message "[VersionModule] -- Updating module manifest ModuleVersion";
-            Update-ModuleManifest -Path $manifestPath -ModuleVersion $version;
-        }
-
-        # Update pre-release version
-        if (![String]::IsNullOrEmpty($versionSuffix)) {
-            Write-Verbose -Message "[VersionModule] -- Updating module manifest Prerelease";
-            Update-ModuleManifest -Path $manifestPath -Prerelease $versionSuffix;
-        }
-    }
-
     $dependencies = Get-Content -Path $PWD/modules.json -Raw | ConvertFrom-Json;
     $manifest = Test-ModuleManifest -Path $manifestPath;
     $requiredModules = $manifest.RequiredModules | ForEach-Object -Process {
@@ -191,8 +175,8 @@ task ModuleDependencies Dependencies, {
 task BuildDotNet {
     exec {
         # Build library
-        dotnet build src/SDK -c $Configuration -f netstandard2.0 -p:version=$Build
-        dotnet publish src/PSRule.Rules.Azure -c $Configuration -f netstandard2.0 -o $(Join-Path -Path $PWD -ChildPath out/modules/PSRule.Rules.Azure) -p:version=$Build
+        dotnet build src/SDK -c $Configuration -f net10.0 -p:version=$Build
+        dotnet publish src/PSRule.Rules.Azure -c $Configuration -f net10.0 -o $(Join-Path -Path $PWD -ChildPath out/modules/PSRule.Rules.Azure) -p:version=$Build
     }
 }
 

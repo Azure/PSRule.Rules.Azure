@@ -52,6 +52,8 @@ What's changed since pre-release v1.48.0-B0228:
   - Fixed expansion failing with `Hash must be finalized before the hash value is retrieved` when an object output
     from a cross-scope module is used by a string function such as `guid`.
     [#3909](https://github.com/Azure/PSRule.Rules.Azure/issues/3909)
+  - Excluded `Microsoft.SecurityInsights/dataConnectors` from tag rules because data connectors do not support tags.
+    [#3959](https://github.com/Azure/PSRule.Rules.Azure/issues/3959)
   - Fixed `cidrHost` and `cidrSubnet` failing on unresolved virtual network, subnet, and IPAM pool address prefixes by @oWretch.
     [#3907](https://github.com/Azure/PSRule.Rules.Azure/issues/3907)
   - Fixed `tryGet` throwing instead of returning `null` for a property lookup against an array by @oWretch.
@@ -62,6 +64,8 @@ What's changed since pre-release v1.48.0-B0228:
     [#3865](https://github.com/Azure/PSRule.Rules.Azure/issues/3865)
 - Engineering:
   - Bump YamlDotNet to 11.2.5.
+  - Require PowerShell 7.6 LTS for v2 and drop Windows PowerShell 5.1 support.
+    [#4012](https://github.com/Azure/PSRule.Rules.Azure/issues/4012)
 
 ## v1.48.0-B0228 (pre-release)
 
