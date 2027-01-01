@@ -41,6 +41,8 @@ What's changed since pre-release v1.48.0-B0228:
     [#2159](https://github.com/Azure/PSRule.Rules.Azure/issues/2159)
   - Added support for the Bicep `distinct` and `like` functions by @oWretch.
     [#3905](https://github.com/Azure/PSRule.Rules.Azure/issues/3905)
+  - Added documentation for limiting analysis to changed files with `input.ignoreUnchangedPath` by @MaxonT.
+    [#716](https://github.com/Azure/PSRule.Rules.Azure/issues/716)
 - Updated rules:
   - App Service:
     - Fixed `Azure.AppService.PlanInstanceCount` to exclude Flex Consumption plans.
