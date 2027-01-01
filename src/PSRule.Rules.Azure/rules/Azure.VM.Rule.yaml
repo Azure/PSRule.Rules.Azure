@@ -121,6 +121,29 @@ spec:
     field: PowerState
     notMatch: PowerState/stopped
 
+---
+# Synopsis: Use incremental snapshots for managed disks to reduce storage costs.
+apiVersion: github.com/microsoft/PSRule/v1
+kind: Rule
+metadata:
+  name: Azure.VM.IncrementalSnapshot
+  ref: AZR-000556
+  tags:
+    release: GA
+    ruleSet: 2026_12
+    Azure.WAF/pillar: Cost Optimization
+spec:
+  type:
+    - Microsoft.Compute/snapshots
+  where:
+    field: properties.creationData.createOption
+    in:
+      - Copy
+      - CopyStart
+  condition:
+    field: properties.incremental
+    equals: true
+
 #endregion Rules
 
 #region Selectors
