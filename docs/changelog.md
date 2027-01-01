@@ -49,6 +49,9 @@ What's changed since pre-release v1.48.0-B0228:
     - Deprecated `Azure.ACR.GeoReplica` because ACR zone redundancy is automatic in supported regions.
       [#3846](https://github.com/Azure/PSRule.Rules.Azure/issues/3846)
 - Bug fixes:
+  - Fixed expansion failing with `Hash must be finalized before the hash value is retrieved` when an object output
+    from a cross-scope module is used by a string function such as `guid`.
+    [#3909](https://github.com/Azure/PSRule.Rules.Azure/issues/3909)
   - Excluded `Microsoft.SecurityInsights/dataConnectors` from tag rules because data connectors do not support tags.
     [#3959](https://github.com/Azure/PSRule.Rules.Azure/issues/3959)
   - Fixed `cidrHost` and `cidrSubnet` failing on unresolved virtual network, subnet, and IPAM pool address prefixes by @oWretch.
