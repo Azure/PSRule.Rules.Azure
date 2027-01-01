@@ -30,7 +30,7 @@
     <PackageReference Include="Azure.Containers.ContainerRegistry" Version="1.4.0" />
     <PackageReference Include="Azure.Core" Version="1.65.1" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="11.0.1" />
-    <PackageReference Include="YamlDotNet" Version="11.2.5-unity-compatible-0001" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
   <ItemGroup>

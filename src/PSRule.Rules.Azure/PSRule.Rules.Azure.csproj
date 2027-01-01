@@ -24,7 +24,7 @@
     </PackageReference>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="System.Management.Automation" Version="7.6.11" PrivateAssets="All" />
-    <PackageReference Include="YamlDotNet" Version="11.2.5-unity-compatible-0001" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 
   <ItemGroup>
